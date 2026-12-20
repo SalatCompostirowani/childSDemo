@@ -25,7 +25,6 @@ public class TileScript : MonoBehaviour
 
     private void OnMouseEnter()
     {
-        Debug.Log("Enter");
         _spriteRenderer.sortingOrder = 2;
         SpriteRenderer _childRenderer = transform.GetChild(0).gameObject.GetComponent<SpriteRenderer>();
         _childRenderer.sortingOrder = 1;
@@ -33,7 +32,6 @@ public class TileScript : MonoBehaviour
     }
     private void OnMouseExit()
     {
-        Debug.Log("Exit");
         _spriteRenderer.sortingOrder = 0;
         SpriteRenderer _childRenderer = transform.GetChild(0).gameObject.GetComponent<SpriteRenderer>();
         _childRenderer.sortingOrder = -1;

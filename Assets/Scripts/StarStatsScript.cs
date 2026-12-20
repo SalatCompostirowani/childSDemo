@@ -29,7 +29,7 @@ public class StarStatsScript : MonoBehaviour
 
             case "Green":
                 maxCapacity = 180;
-                recoursesPerSecond = 6;
+                recoursesPerSecond = 15;
                 break;
         }
 

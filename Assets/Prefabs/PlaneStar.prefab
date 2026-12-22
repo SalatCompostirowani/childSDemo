@@ -99,7 +99,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   starType: Red
-  infoPanel: {fileID: 0}
+  infoPanel: {fileID: 351206830168760362, guid: d54bd675fce3f374496c5dded3510568, type: 3}
 --- !u!58 &6440141071232002351
 CircleCollider2D:
   m_ObjectHideFlags: 0

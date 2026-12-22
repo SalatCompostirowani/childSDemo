@@ -4,6 +4,16 @@ using UnityEngine;
 
 public class StarStatsScript : MonoBehaviour
 {
+    /*
+     * 
+    [SerializeField] private TMP_Text[] infoTexts;
+
+     * 
+     * infoTexts[0].text = $"{name}";
+        infoTexts[1].text = description;
+        infoTexts[2].text = $"Red: {redRes} | blue{blueRes} | green:{greenRes}";
+     */
+
     [Header("Red||Blue||Green")]
     public string starType;
    private string description;
@@ -29,7 +39,7 @@ public class StarStatsScript : MonoBehaviour
                 maxCapacity = 100;
                 recoursesPerSecond = 6;
                 _spriteRenderer.color = Color.red;
-                description = "RED";
+                description = "Red";
                 break;
 
             case "Blue":
@@ -85,16 +95,17 @@ public class StarStatsScript : MonoBehaviour
 
     private void OnMouseEnter()
     {
-        infoPanel = GameObject.Find("InfoPanel");
-        InfoPanelSpawner _infoPanelScript = infoPanel.GetComponent<InfoPanelSpawner>();
-        _infoPanelScript.SetText(starType, description, (int) resourcesCapacity["Red"], (int)resourcesCapacity["Blue"], (int)resourcesCapacity["Green"]);
-        Debug.Log("active");
-        infoPanel.SetActive(true);
+        if (InfoPanelSpawner.Instance == null)
+        {
+            Debug.LogWarning("No infoPanelSpawner!", this);
+            return;
+        }
+
+        InfoPanelSpawner.Instance.Show($"{starType} star", description, (int)resourcesCapacity["Red"], (int)resourcesCapacity["Blue"], (int)resourcesCapacity["Green"]);
     }
 
-    /*private void OnMouseExit()
+    private void OnMouseExit()
     {
-        Debug.Log("INactive");
-        infoPanel.SetActive(false);
-    }*/
+        InfoPanelSpawner.Instance?.Hide();
+    }
 }

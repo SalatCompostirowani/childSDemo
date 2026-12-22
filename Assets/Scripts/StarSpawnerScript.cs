@@ -30,7 +30,7 @@ public class StarSpawnerScript : MonoBehaviour
         var starToSpawn = Instantiate(star, GameObject.Find($"VoidTile {coordsForSpawn[0]} {coordsForSpawn[1]}").transform.position, Quaternion.identity);
         starToSpawn.name = "RedStar";
         StarStatsScript starStat = starToSpawn.GetComponent<StarStatsScript>();
-        starStat.starType = "Red";
+        starStat.
 
         coordsForSpawn[0] = (int)Random.Range(2, 5); coordsForSpawn[1] = 4;
         starToSpawn = Instantiate(star, GameObject.Find($"VoidTile {coordsForSpawn[0]} {coordsForSpawn[1]}").transform.position, Quaternion.identity);

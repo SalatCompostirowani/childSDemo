@@ -5,49 +5,45 @@ using UnityEngine;
 public class StarStatsScript : MonoBehaviour
 {
     [Header("Red||Blue||Green")]
-    public string starType;
-    [SerializeField] private string description =
-        "Red star description"
-        ;
+    
+    [SerializeField] private string[] descriptions;
+
+
+    [System.Serializable]
+   public class Star
+    {
+        public int starType;
+        public string description;
+        public int maxCapacity;
+        public float resourcesPerSecond;
+        public float currentResources;
+        public Color color;
+       
+
+    }
+    [SerializeField] private Star[] stars = new Star[2];
+    
+
 
     private SpriteRenderer _spriteRenderer;
-    private int maxCapacity;
     private float processingDelay = 1f;
-    private float recoursesPerSecond = 1;
     private bool isFull = false;
 
     private GameObject infoPanel;
 
-    Dictionary<string, float> resourcesCapacity = new Dictionary<string, float>();
+    Dictionary<int, float> resourcesCapacity = new Dictionary<int, float>();
 
     private void Start()
     {
+
         infoPanel = GameObject.Find("InfoPanel");
         _spriteRenderer = GetComponent<SpriteRenderer>();
-        switch(starType)
+        for(int i = 0; i < stars.Length;i++)
         {
-            case "Red":
-                maxCapacity = 100;
-                recoursesPerSecond = 6;
-                _spriteRenderer.color = Color.red;
-                break;
-
-            case "Blue":
-                maxCapacity = 140;
-                recoursesPerSecond = 10;
-                _spriteRenderer.color = Color.blue;
-                break;
-
-            case "Green":
-                maxCapacity = 180;
-                recoursesPerSecond = 15;
-                _spriteRenderer.color = Color.green;
-                break;
+            _spriteRenderer.color = stars[i].color; 
         }
+       
 
-        resourcesCapacity.Add("Red", 0);
-        resourcesCapacity.Add("Blue", 0);
-        resourcesCapacity.Add("Green", 0);
 
         //Debug.Log($"RedRecProd = {resourcesCapacity["Red"]}; isFull = {isFull}");
 
@@ -56,7 +52,7 @@ public class StarStatsScript : MonoBehaviour
 
     private void FixedUpdate()
     {
-        isFull = resourcesCapacity["Red"] + resourcesCapacity["Blue"] + resourcesCapacity["Green"] >= maxCapacity;
+        isFull = resourcesCapacity[1] + resourcesCapacity[2] + resourcesCapacity[3] >= maxCapacity;
     }
 
     private IEnumerator ProduceRecourse()
@@ -85,7 +81,7 @@ public class StarStatsScript : MonoBehaviour
     {
         infoPanel = GameObject.Find("InfoPanel");
         InfoPanelSpawner _infoPanelScript = infoPanel.GetComponent<InfoPanelSpawner>();
-        _infoPanelScript.SetText(starType, description, (int) resourcesCapacity[starType], 0);
+        _infoPanelScript.SetText(starType, descriptions[starType], (int) resourcesCapacity[starType], 0);
         Debug.Log("active");
         infoPanel.SetActive(true);
     }

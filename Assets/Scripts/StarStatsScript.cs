@@ -6,9 +6,8 @@ public class StarStatsScript : MonoBehaviour
 {
     [Header("Red||Blue||Green")]
     public string starType;
-    [SerializeField] private string description =
-        "Red star description"
-        ;
+   private string description;
+     
 
     private SpriteRenderer _spriteRenderer;
     private int maxCapacity;
@@ -30,18 +29,21 @@ public class StarStatsScript : MonoBehaviour
                 maxCapacity = 100;
                 recoursesPerSecond = 6;
                 _spriteRenderer.color = Color.red;
+                description = "RED";
                 break;
 
             case "Blue":
                 maxCapacity = 140;
                 recoursesPerSecond = 10;
                 _spriteRenderer.color = Color.blue;
+                description = "Blue";
                 break;
 
             case "Green":
                 maxCapacity = 180;
                 recoursesPerSecond = 15;
                 _spriteRenderer.color = Color.green;
+                description = "Green";
                 break;
         }
 
@@ -85,7 +87,7 @@ public class StarStatsScript : MonoBehaviour
     {
         infoPanel = GameObject.Find("InfoPanel");
         InfoPanelSpawner _infoPanelScript = infoPanel.GetComponent<InfoPanelSpawner>();
-        _infoPanelScript.SetText(starType, description, (int) resourcesCapacity[starType], 0);
+        _infoPanelScript.SetText(starType, description, (int) resourcesCapacity["Red"], (int)resourcesCapacity["Blue"], (int)resourcesCapacity["Green"]);
         Debug.Log("active");
         infoPanel.SetActive(true);
     }

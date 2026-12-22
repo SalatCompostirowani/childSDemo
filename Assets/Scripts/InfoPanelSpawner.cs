@@ -2,10 +2,11 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro; 
 
 public class InfoPanelSpawner : MonoBehaviour
 {
-    [SerializeField] private Text[] infoTexts;
+    [SerializeField] private TMP_Text[] infoTexts;
 
     public void SetText(string name, string description, int res, int secRes)
     {

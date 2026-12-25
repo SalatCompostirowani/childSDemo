@@ -38,6 +38,6 @@ public class InfoPanelSpawner : MonoBehaviour
     {
         infoTexts[0].text = title;
         infoTexts[1].text = description;
-        infoTexts[2].text = $"Red: {redRes} | blue{blueRes} | green:{greenRes}";
+        infoTexts[2].text = $"Red: {redRes} | Blue: {blueRes} | Green: {greenRes}";
     }
 }

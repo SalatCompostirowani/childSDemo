@@ -39,21 +39,21 @@ public class StarStatsScript : MonoBehaviour
                 maxCapacity = 100;
                 recoursesPerSecond = 6;
                 _spriteRenderer.color = Color.red;
-                description = "Red";
+                description = $"Stronger than blue star\n{recoursesPerSecond} RP {processingDelay} seconds";
                 break;
 
             case "Blue":
                 maxCapacity = 140;
                 recoursesPerSecond = 10;
                 _spriteRenderer.color = Color.blue;
-                description = "Blue";
+                description = $"Stronger than green star, might be related to some moon project\n{recoursesPerSecond} RP {processingDelay} seconds";
                 break;
 
             case "Green":
                 maxCapacity = 180;
                 recoursesPerSecond = 15;
                 _spriteRenderer.color = Color.green;
-                description = "Green";
+                description = $"Isn't strong at all\n{recoursesPerSecond} RP {processingDelay} seconds";
                 break;
         }
 
